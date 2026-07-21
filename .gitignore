@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Videos
+*.mp4
+*.mov
+
+# Archives
+*.zip
+
+# COLMAP databases and temporary workspaces
+*.db
+colmap_workspace/
+colmap_single_cloud_input/
+**/dense/
+**/stereo/
+**/depth_maps/
+**/normal_maps/
+**/consistency_graphs/
+
+# Temporary reconstruction files
+working_point_cloud.ply
+working_single_point_cloud.ply
+fused_point_cloud.ply
+single_video_fused.ply
+shoe_crop_stage1.ply
+shoe_crop_stage2.ply
