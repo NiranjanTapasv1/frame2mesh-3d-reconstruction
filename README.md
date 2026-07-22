@@ -1,12 +1,13 @@
 # Frame2Mesh: 3D Reconstruction from Smartphone Video
 
-Frame2Mesh turns a smartphone video into a 3D model.
+Frame2Mesh is an end-to-end pipeline for reconstructing a real object from a smartphone video. For this project, I recorded a stationary shoe while moving the camera around it, then converted the video into a dense point cloud and triangle mesh.
 
-For this project, I recorded a stationary shoe while moving my phone around it. I then used the video frames to estimate the camera movement, create a dense 3D point cloud, and convert that point cloud into a triangle mesh.
+The reconstruction is based only on geometry observed across the video frames. I did not use a generative image-to-3D model to fill in the object.
 
-The geometry comes only from what was visible in the video. I did not use a generative image-to-3D model to guess the missing parts.
+I chose a black shoe, which turned out to be a challenging subject because much of the surface has weak texture, some areas reflect light, and the laces are thin. The project helped me understand the complete workflow from video capture and camera estimation to dense stereo, point-cloud processing, and mesh reconstruction.
 
-![Final reconstructed shoe](renders/01_left_side_mesh.png)
+![Final reconstructed shoe mesh](renders/01_left_side_mesh.png)
+
 
 ## Final result
 
