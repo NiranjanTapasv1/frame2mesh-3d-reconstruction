@@ -2,16 +2,15 @@
 
 Frame2Mesh is an end-to-end pipeline for reconstructing a real object from a smartphone video. For this project, I recorded a stationary shoe while moving the camera around it, then converted the video into a dense point cloud and triangle mesh.
 
-The reconstruction is based only on geometry observed across the video frames. I did not use a generative image-to-3D model to fill in the object.
+The reconstruction is based on multi-view image evidence from the video. I did not use a generative image-to-3D model to fill in the object.
 
 I chose a black shoe, which turned out to be a challenging subject because much of the surface has weak texture, some areas reflect light, and the laces are thin. The project helped me understand the complete workflow from video capture and camera estimation to dense stereo, point-cloud processing, and mesh reconstruction.
 
 ![Final reconstructed shoe mesh](renders/01_left_side_mesh.png)
 
-
 ## Final result
 
-- Source: one 360° smartphone video
+- Source: one smartphone video captured in a full loop around a stationary shoe
 - Frames used: 115
 - Frames registered by COLMAP: 115/115
 - Sparse 3D points: 28,623
@@ -55,7 +54,7 @@ I manually removed the large unsupported surface underneath the shoe and a few o
 
 Some noisy areas remain around the laces, heel, and shoe opening. I kept them because removing more geometry could also remove real parts of the shoe.
 
-For the render images, I used MeshLab’s Lambertian Radiance Scaling with an enhancement value of `0.5` and double-sided rendering enabled. This only changes how the surface is displayed. It does not add geometry or create a texture.
+For the render images, I used MeshLab's Lambertian Radiance Scaling with an enhancement value of 0.5 and double-sided rendering enabled. This only changes how the surface is displayed. It does not add geometry or create a texture.
 
 ## Repository structure
 
@@ -75,14 +74,14 @@ For the render images, I used MeshLab’s Lambertian Radiance Scaling with an en
 │   ├── 03_top_mesh.png
 │   └── 04_rear_three_quarter_mesh.png
 ├── scripts/
-│   ├── dirac_single_video_reconstruction.py 
+│   ├── frame2mesh_single_video_reconstruction.py
 │   ├── extract_frames.sh
 │   └── run_sparse_colmap.sh
 └── video/
     └── video_link.txt
 ```
 
-Large temporary files such as extracted frames, depth maps, COLMAP databases, and dense stereo workspaces are excluded from Git. They can be recreated using the video, scripts, and notebook.
+Large temporary files such as extracted frames, depth maps, COLMAP databases, and dense stereo workspaces are excluded from Git. They can be recreated using the source video and the provided scripts.
 
 ## Tools used
 
@@ -114,13 +113,13 @@ bash scripts/run_sparse_colmap.sh \
 
 ### Run dense reconstruction
 
-Open the following notebook in Google Colab, select a GPU runtime, update the input paths, and run the cells in order:
+Run the following Python script in a Google Colab GPU runtime after updating the input and output paths:
 
 ```text
-scripts/dirac_single_video_reconstruction.py 
+scripts/frame2mesh_single_video_reconstruction.py
 ```
 
-The notebook performs image undistortion, PatchMatch stereo, and point-cloud fusion.
+The script performs image undistortion, PatchMatch stereo, and point-cloud fusion.
 
 The final point cloud was cleaned and converted into a mesh manually in MeshLab.
 
