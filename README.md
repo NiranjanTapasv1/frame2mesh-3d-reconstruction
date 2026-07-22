@@ -74,7 +74,7 @@ For the render images, I used MeshLab's Lambertian Radiance Scaling with an enha
 │   ├── 03_top_mesh.png
 │   └── 04_rear_three_quarter_mesh.png
 ├── scripts/
-│   ├── frame2mesh_single_video_reconstruction.py
+│   ├── dirac_single_video_reconstruction.py
 │   ├── extract_frames.sh
 │   └── run_sparse_colmap.sh
 └── video/
@@ -116,7 +116,7 @@ bash scripts/run_sparse_colmap.sh \
 Run the following Python script in a Google Colab GPU runtime after updating the input and output paths:
 
 ```text
-scripts/frame2mesh_single_video_reconstruction.py
+scripts/dirac_single_video_reconstruction.py
 ```
 
 The script performs image undistortion, PatchMatch stereo, and point-cloud fusion.
